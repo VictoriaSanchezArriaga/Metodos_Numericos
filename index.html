@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Integral: Métodos Numéricos (SAC-1325)</title>
+    <style>
+        :root {
+            --primary: #1b396a;
+            --secondary: #0f2447;
+            --accent: #d9534f;
+            --accent-hover: #c9302c;
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --code-bg: #1e1e2e;
+            --code-text: #cdd6f4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+        header h1 { font-size: 2.3rem; margin-bottom: 0.4rem; letter-spacing: -0.5px; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0.7rem 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        nav a:hover { background: var(--accent); color: white; }
+
+        /* Main Container */
+        main { max-width: 1150px; margin: 2rem auto; padding: 0 1rem; }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--primary);
+        }
+        .section-card h2 {
+            color: var(--primary);
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .section-card h3 {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.8rem 0;
+        }
+
+        /* Subtemas Box */
+        .subtemas-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+        }
+        .subtemas-box ul {
+            columns: 2;
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .subtemas-box li { margin-bottom: 0.3rem; font-weight: 500; }
+
+        /* Apuntes */
+        .apuntes-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .apuntes-box p { margin-bottom: 0.6rem; font-size: 0.95rem; }
+
+        /* Ejemplos Grid */
+        .ejemplos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .ejemplo-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            transition: transform 0.2s;
+        }
+        .ejemplo-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+        .ejemplo-card h4 { color: var(--accent); font-size: 1rem; margin-bottom: 0.4rem; }
+        .ejemplo-card p { font-size: 0.9rem; color: #374151; }
+        .formula {
+            display: block;
+            background: #eef2ff;
+            color: #1e3a8a;
+            padding: 0.4rem 0.6rem;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Code Blocks */
+        .code-container {
+            position: relative;
+            background: var(--code-bg);
+            border-radius: 8px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        .code-header {
+            background: #181825;
+            color: #a6adc8;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #313244;
+        }
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.3rem 0.7rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .copy-btn:hover { background: var(--accent); }
+        pre {
+            padding: 1rem;
+            color: var(--code-text);
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            overflow-x: auto;
+            line-height: 1.45;
+        }
+
+        /* Simulador Interactivo Proyecto Final */
+        .simulador-box {
+            background: #f1f5f9;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .sim-grid label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .sim-grid input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+        .btn-calc {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-calc:hover { background: var(--accent-hover); }
+        .resultado-sim {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            border-left: 4px solid #10b981;
+            font-weight: 600;
+        }
+
+        footer {
+            background: var(--secondary);
+            color: #d1d5db;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 650px) {
+            .subtemas-box ul { columns: 1; }
+            header h1 { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Portafolio Digital y Apuntes: Métodos Numéricos</h1>
+    <p>Asignatura: SAC-1325 | Ingeniería en Sistemas Automotrices</p>
+    <span class="badge">TecNM • Apuntes + Códigos Python + 25 Ejemplos + Proyecto Final</span>
+</header>
+
+<nav>
+    <a href="#tema1">Tema 1: Introducción</a>
+    <a href="#tema2">Tema 2: Raíces</a>
+    <a href="#tema3">Tema 3: Sistemas Lineales</a>
+    <a href="#tema4">Tema 4: Interpolación</a>
+    <a href="#tema5">Tema 5: Cálculo Numérico</a>
+    <a href="#proyecto">Proyecto Final Automotriz</a>
+</nav>
+
+<main>
+
+    <!-- ==================== TEMA 1 ==================== -->
+    <section id="tema1" class="section-card">
+        <h2>Tema 1: Introducción a los Métodos Numéricos</h2>
+        
+        <div class="subtemas-box">
+            <strong>Subtemas Oficiales:</strong>
+            <ul>
+                <li>1.1 Introducción</li>
+                <li>1.2 Aproximaciones</li>
+                <li>1.3 Tipos de errores</li>
+            </ul>
+        </div>
+
+        <h3>Apuntes del Curso</h3>
+        <div class="apuntes-box">
+            <p><strong>Definición:</strong> Los métodos numéricos son técnicas mediante las cuales es posible formular problemas matemáticos de tal forma que puedan resolverse usando operaciones aritméticas básicas.</p>
+            <p><strong>Exactitud vs. Precisión:</strong> La <em>exactitud</em> se refiere a qué tan cercano está el valor calculado del valor verdadero. La <em>precisión</em> se refiere a qué tan cercanos se encuentran unos de otros diversos valores calculados.</p>
+            <p><strong>Tipos de Errores:</strong> El <em>error de redondeo</em> ocurre porque las computadoras usan un número finito de bits para representar números reales. El <em>error de truncamiento</em> resulta al usar una aproximación en lugar de un procedimiento matemático exacto (por ejemplo, cortar una Serie de Taylor).</p>
+        </div>
+
+        <h3>5 Ejemplos Resueltos</h3>
+        <div class="ejemplos-grid">
+            <div class="ejemplo-card">
+                <h4>Ejemplo 1: Error Verdadero y Relativo</h4>
+                <p>Al medir la resistencia de un inyector, el valor real es $14.5\ \Omega$ y el multímetro marca $14.2\ \Omega$.</p>
+                <span class="formula">Et = |14.5 - 14.2| = 0.3 Ω<br>εt = (0.3 / 14.5) × 100% = 2.07%</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 2: Error por Truncamiento</h4>
+                <p>Aproximar $e^{0.5}$ con 3 términos de Taylor ($1 + x + x^2/2!$):</p>
+                <span class="formula">Aprox = 1 + 0.5 + 0.125 = 1.625<br>Real = 1.64872 → Et = 0.02372</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 3: Error por Redondeo</h4>
+                <p>Representar $\sqrt{2} = 1.41421356...$ a 3 cifras decimales:</p>
+                <span class="formula">Aprox = 1.414<br>Ea = |1.41421 - 1.414| = 0.00021</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 4: Error Aproximado Iterativo</h4>
+                <p>En un algoritmo iterativo: $x_1 = 3.00$ y $x_2 = 3.12$.</p>
+                <span class="formula">εa = |(3.12 - 3.00) / 3.12| × 100% = 3.846%</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 5: Criterio de Scarborough</h4>
+                <p>Tolerancia porcentual necesaria para asegurar $n = 4$ cifras significativas:</p>
+                <span class="formula">εs = (0.5 × 10^(2 - 4))% = 0.005%</span>
+            </div>
+        </div>
+
+        <h3>Código del Curso (Python)</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span>tema1_errores_taylor.py</span>
+                <button class="copy-btn" onclick="copiarCodigo(this)">Copiar código</button>
+            </div>
+            <pre>import math
+
+# Aproximación de e^x mediante Serie de Taylor y cálculo de errores
+x = 0.5
+valor_real = math.exp(x)
+aprox = 0.0
+
+print(f"{'Términos':<10} {'Aproximación':<15} {'Error Relativo (%)':<20}")
+for n in range(1, 6):
+    aprox += (x**(n-1)) / math.factorial(n-1)
+    error_rel = abs((valor_real - aprox) / valor_real) * 100
+    print(f"{n:<10} {aprox:<15.6f} {error_rel:<20.6f}")</pre>
+        </div>
+    </section>
+
+    <!-- ==================== TEMA 2 ==================== -->
+    <section id="tema2" class="section-card">
+        <h2>Tema 2: Raíces de Ecuaciones</h2>
+        
+        <div class="subtemas-box">
+            <strong>Subtemas Oficiales:</strong>
+            <ul>
+                <li>2.1 Métodos de análisis por intervalos</li>
+                <li>2.2 Método gráfico</li>
+                <li>2.3 Método de bisección</li>
+                <li>2.4 Método de regla falsa</li>
+                <li>2.5 Método de Newton-Raphson</li>
+                <li>2.6 Método de la secante</li>
+                <li>2.7 Método de raíces múltiples</li>
+            </ul>
+        </div>
+
+        <h3>Apuntes del Curso</h3>
+        <div class="apuntes-box">
+            <p><strong>Métodos Cerrados (Bisección y Regla Falsa):</strong> Requieren dos valores iniciales $[a, b]$ que encierren la raíz, cumpliendo el teorema de Bolzano: $f(a)\cdot f(b) < 0$. Siempre convergen, aunque de forma lenta.</p>
+            <p><strong>Métodos Abiertos (Newton-Raphson y Secante):</strong> Requieren uno o dos valores iniciales que no necesariamente encierran la raíz. Tienen convergencia cuadrática (muy rápida), pero pueden divergir si la derivada es cercana a cero.</p>
+        </div>
+
+        <h3>5 Ejemplos Resueltos</h3>
+        <div class="ejemplos-grid">
+            <div class="ejemplo-card">
+                <h4>Ejemplo 1: Método de Bisección</h4>
+                <p>Raíz de $f(x) = x^2 - 9$ en el intervalo $[2, 4]$:</p>
+                <span class="formula">xr = (2 + 4) / 2 = 3.0 → f(3) = 0 (Raíz exacta)</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 2: Regla Falsa</h4>
+                <p>$f(x) = x^3 - 2x - 5$ en $[2, 3]$ ($f(2)=-1, f(3)=16$):</p>
+                <span class="formula">xr = 3 - [16(2 - 3)] / (-1 - 16) = 2.0588</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 3: Newton-Raphson</h4>
+                <p>$f(x) = e^{-x} - x$, $f'(x) = -e^{-x} - 1$, con $x_0 = 0$:</p>
+                <span class="formula">x1 = 0 - (1 - 0)/(-1 - 1) = 0.5 → Converge a 0.5671</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 4: Método de la Secante</h4>
+                <p>$f(x) = x^2 - 5$ con $x_0 = 2$ y $x_1 = 3$:</p>
+                <span class="formula">x2 = 3 - [4(2 - 3)] / (-1 - 4) = 2.2 (Real: 2.236)</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 5: Raíces Múltiples</h4>
+                <p>$f(x) = (x - 2)^2(x + 1)$ tiene raíz doble en $x=2$. Usando Newton modificado:</p>
+                <span class="formula">x_{i+1} = x_i - [f(x)f'(x)] / ([f'(x)]² - f(x)f''(x))</span>
+            </div>
+        </div>
+
+        <h3>Código del Curso (Python)</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span>tema2_biseccion_newton.py</span>
+                <button class="copy-btn" onclick="copiarCodigo(this)">Copiar código</button>
+            </div>
+            <pre># Método de Newton-Raphson para f(x) = x^3 - 2x - 5
+def f(x): return x**3 - 2*x - 5
+def df(x): return 3*(x**2) - 2
+
+x0 = 2.0
+tol = 1e-6
+
+for i in range(1, 15):
+    x1 = x0 - f(x0) / df(x0)
+    error = abs((x1 - x0) / x1) * 100
+    print(f"Iter {i}: x = {x1:.6f} | Error = {error:.6f}%")
+    if error < tol:
+        break
+    x0 = x1</pre>
+        </div>
+    </section>
+
+    <!-- ==================== TEMA 3 ==================== -->
+    <section id="tema3" class="section-card">
+        <h2>Tema 3: Sistemas de Ecuaciones Lineales</h2>
+        
+        <div class="subtemas-box">
+            <strong>Subtemas Oficiales:</strong>
+            <ul>
+                <li>3.1 Método de eliminación Gaussiana</li>
+                <li>3.2 Método de Gauss-Jordan</li>
+                <li>3.3 Método de Gauss-Seidel</li>
+                <li>3.4 Método de LU</li>
+            </ul>
+        </div>
+
+        <h3>Apuntes del Curso</h3>
+        <div class="apuntes-box">
+            <p><strong>Métodos Directos (Gauss, Gauss-Jordan, LU):</strong> Encuentran la solución exacta (salvo errores de redondeo) en un número finito de pasos. La descomposición $A = LU$ es ideal cuando se necesita resolver el mismo sistema para múltiples vectores independientes $B$.</p>
+            <p><strong>Métodos Iterativos (Gauss-Seidel):</strong> Parten de un vector inicial y actualizan cada incógnita usando los valores más recientes. Requieren que la matriz sea <em>diagonalmente dominante</em> para garantizar convergencia.</p>
+        </div>
+
+        <h3>5 Ejemplos Resueltos</h3>
+        <div class="ejemplos-grid">
+            <div class="ejemplo-card">
+                <h4>Ejemplo 1: Eliminación Gaussiana</h4>
+                <p>Sistema: $2x + y = 5$ y $4x - y = 1$. Eliminando $x$ en Fila 2:</p>
+                <span class="formula">-3y = -9 → y = 3; Sustituyendo: x = 1</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 2: Gauss-Jordan</h4>
+                <p>Transformación de matriz aumentada $[A|B]$ a matriz identidad $[I|X]$:</p>
+                <span class="formula">[1 0 | 1]<br>[0 1 | 3] → x = 1, y = 3</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 3: Gauss-Seidel</h4>
+                <p>$4x + y = 9$; $x + 3y = 7$. Inicio $(0,0)$, Iteración 1:</p>
+                <span class="formula">x = (9 - 0)/4 = 2.25; y = (7 - 2.25)/3 = 1.583</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 4: Factorización LU</h4>
+                <p>Descomponer $A = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}$ en triangular inferior $L$ y superior $U$:</p>
+                <span class="formula">L = [[1, 0], [2, 1]] | U = [[2, 1], [0, 1]]</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 5: Circuito Automotriz (Mallas)</h4>
+                <p>Cálculo de corrientes en red de sensores de 12V:</p>
+                <span class="formula">10I1 - 2I2 = 12; -2I1 + 8I2 = 0 → I1 = 1.26A, I2 = 0.31A</span>
+            </div>
+        </div>
+
+        <h3>Código del Curso (Python)</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span>tema3_gauss_jordan.py</span>
+                <button class="copy-btn" onclick="copiarCodigo(this)">Copiar código</button>
+            </div>
+            <pre>import numpy as np
+
+# Resolución de sistema 3x3 por Gauss-Jordan
+A = np.array([[3.0, -0.1, -0.2, 7.85],
+              [0.1,  7.0, -0.3, -19.3],
+              [0.3, -0.2, 10.0, 71.4]])
+
+n = len(A)
+for i in range(n):
+    A[i] = A[i] / A[i, i] # Normalizar pivote
+    for j in range(n):
+        if i != j:
+            A[j] = A[j] - A[j, i] * A[i]
+
+print("Solución [x1, x2, x3]:", np.round(A[:, -1], 4))</pre>
+        </div>
+    </section>
+
+    <!-- ==================== TEMA 4 ==================== -->
+    <section id="tema4" class="section-card">
+        <h2>Tema 4: Interpolación y Aproximación de Curvas</h2>
+        
+        <div class="subtemas-box">
+            <strong>Subtemas Oficiales:</strong>
+            <ul>
+                <li>4.1 Interpolación de Newton</li>
+                <li>4.2 Interpolación de LaGrange</li>
+                <li>4.3 Interpolación polinomial</li>
+                <li>4.4 Regresión lineal</li>
+                <li>4.5 Regresión polinomial</li>
+                <li>4.6 Regresión múltiple</li>
+            </ul>
+        </div>
+
+        <h3>Apuntes del Curso</h3>
+        <div class="apuntes-box">
+            <p><strong>Interpolación:</strong> Consiste en construir una función (polinomio) que pase <em>exactamente</em> por todos los puntos de datos conocidos. Se usa cuando los datos son muy precisos (tablas termodinámicas o de calibración).</p>
+            <p><strong>Regresión (Mínimos Cuadrados):</strong> Se utiliza cuando los datos contienen ruido experimental (como lecturas de sensores). Busca minimizar la suma de los cuadrados de los residuos sin obligar a la curva a pasar por cada punto.</p>
+        </div>
+
+        <h3>5 Ejemplos Resueltos</h3>
+        <div class="ejemplos-grid">
+            <div class="ejemplo-card">
+                <h4>Ejemplo 1: Interpolación de Newton</h4>
+                <p>Estimar $\ln(2)$ usando $(1, 0)$ y $(4, 1.3863)$:</p>
+                <span class="formula">f1(2) = 0 + [(1.3863 - 0)/(4 - 1)](2 - 1) = 0.4621</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 2: Polinomio de Lagrange</h4>
+                <p>Dados $(1, 3)$ y $(3, 7)$, estimar $y$ en $x = 2$:</p>
+                <span class="formula">f(2) = 3*(2-3)/(1-3) + 7*(2-1)/(3-1) = 5.0</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 3: Interpolación Polinomial</h4>
+                <p>Ajustar parábola $y = a_0 + a_1 x + a_2 x^2$ a $(0,1), (1,3), (2,7)$:</p>
+                <span class="formula">P(x) = 1 + x + x²</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 4: Regresión Lineal</h4>
+                <p>Puntos $(1,2), (2,3), (3,5)$ ajustados por mínimos cuadrados:</p>
+                <span class="formula">y = 0.333 + 1.5x (r² = 0.964)</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 5: Regresión Múltiple</h4>
+                <p>Consumo $y$ en función de velocidad $x_1$ y peso $x_2$:</p>
+                <span class="formula">y = a0 + a1*x1 + a2*x2 (Sistema normal 3×3)</span>
+            </div>
+        </div>
+
+        <h3>Código del Curso (Python)</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span>tema4_lagrange_regresion.py</span>
+                <button class="copy-btn" onclick="copiarCodigo(this)">Copiar código</button>
+            </div>
+            <pre>import numpy as np
+
+# Interpolación de Lagrange para calibración de sensor
+x_datos = np.array([1.0, 2.0, 4.0])   # Voltaje (V)
+y_datos = np.array([20.0, 45.0, 95.0]) # Temperatura (°C)
+
+def lagrange(x_eval, x, y):
+    total = 0.0
+    n = len(x)
+    for i in range(n):
+        termino = y[i]
+        for j in range(n):
+            if i != j:
+                termino *= (x_eval - x[j]) / (x[i] - x[j])
+        total += termino
+    return total
+
+print(f"Temperatura estimada a 3.0V: {lagrange(3.0, x_datos, y_datos):.2f} °C")</pre>
+        </div>
+    </section>
+
+    <!-- ==================== TEMA 5 ==================== -->
+    <section id="tema5" class="section-card">
+        <h2>Tema 5: Diferenciación e Integración Numérica</h2>
+        
+        <div class="subtemas-box">
+            <strong>Subtemas Oficiales:</strong>
+            <ul>
+                <li>5.1 Integración de Newton-Cotes</li>
+                <li>5.2 Regla trapezoidal</li>
+                <li>5.3 Regla de Simpson</li>
+                <li>5.4 Diferenciación numérica</li>
+                <li>5.5 Fórmulas de High Accuracy</li>
+                <li>5.6 Extrapolación de Richardson</li>
+            </ul>
+        </div>
+
+        <h3>Apuntes del Curso</h3>
+        <div class="apuntes-box">
+            <p><strong>Fórmulas de Newton-Cotes:</strong> Reemplazan una función compleja o un conjunto de datos tabulados con un polinomio de aproximación fácil de integrar. La <em>Regla Trapezoidal</em> usa polinomios de primer grado, mientras que <em>Simpson 1/3</em> usa parábolas (segundo grado).</p>
+            <p><strong>Diferenciación y Richardson:</strong> Las diferencias finitas centradas ofrecen un error de orden $O(h^2)$. La <em>Extrapolación de Richardson</em> combina dos estimaciones con diferente tamaño de paso ($h$ y $h/2$) para cancelar términos de error y alcanzar orden $O(h^4)$.</p>
+        </div>
+
+        <h3>5 Ejemplos Resueltos</h3>
+        <div class="ejemplos-grid">
+            <div class="ejemplo-card">
+                <h4>Ejemplo 1: Regla Trapezoidal</h4>
+                <p>Integrar $f(x) = x^2$ en el intervalo $[0, 2]$:</p>
+                <span class="formula">I = (2 - 0) * [0² + 2²] / 2 = 4.0 (Exacto: 2.667)</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 2: Regla de Simpson 1/3</h4>
+                <p>Integrar $f(x) = x^2$ en $[0, 2]$ con $h=1$ ($x = 0, 1, 2$):</p>
+                <span class="formula">I = (1/3) * [0 + 4(1) + 4] = 8/3 = 2.6667</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 3: Regla de Simpson 3/8</h4>
+                <p>Integración cúbica con 4 puntos equidistantes ($3$ intervalos):</p>
+                <span class="formula">I = (3h/8) * [f(x0) + 3f(x1) + 3f(x2) + f(x3)]</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 4: Diferencia Centrada (High Accuracy)</h4>
+                <p>Derivar $f(x) = x^3$ en $x = 2$ con paso $h = 0.1$:</p>
+                <span class="formula">f'(2) ≈ [f(2.1) - f(1.9)] / 0.2 = 12.01 (Exacto: 12)</span>
+            </div>
+            <div class="ejemplo-card">
+                <h4>Ejemplo 5: Extrapolación de Richardson</h4>
+                <p>Combinar derivadas $D(h_1)=12.04$ y $D(h_2)=12.01$:</p>
+                <span class="formula">D = (4/3)*(12.01) - (1/3)*(12.04) = 12.0000</span>
+            </div>
+        </div>
+
+        <h3>Código del Curso (Python)</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span>tema5_simpson_richardson.py</span>
+                <button class="copy-btn" onclick="copiarCodigo(this)">Copiar código</button>
+            </div>
+            <pre>import numpy as np
+
+# Integración por Simpson 1/3 compuesto para f(x) = sin(x) en [0, pi]
+a, b, n = 0, np.pi, 10
+h = (b - a) / n
+x = np.linspace(a, b, n + 1)
+y = np.sin(x)
+
+integral = (h / 3) * (y[0] + 4*np.sum(y[1:-1:2]) + 2*np.sum(y[2:-2:2]) + y[-1])
+print(f"Integral aproximada: {integral:.6f} | Valor exacto: 2.000000")</pre>
+        </div>
+    </section>
+
+    <!-- ==================== PROYECTO FINAL ==================== -->
+    <section id="proyecto" class="section-card">
+        <h2>Proyecto Final: Área de Aplicación en Sistemas Automotrices</h2>
+        
+        <p><strong>Título del Proyecto:</strong> <em>Cálculo de Velocidad Terminal, Distancia Recorrida y Aceleración Vehicular mediante Métodos Numéricos.</em></p>
+        <p style="margin-top: 0.5rem;">En la ingeniería automotriz, el desempeño longitudinal de un vehículo se modela mediante ecuaciones no lineales (resistencia aerodinámica proporcional a $v^2$) y señales discretas obtenidas por sensores de rueda (ABS/VSS) cada $\Delta t$ segundos.</p>
+
+        <!-- Simulador Interactivo para presentar en clase -->
+        <div class="simulador-box">
+            <h3>Simulador Interactivo en Vivo (Para Exposición en Clase)</h3>
+            <p style="font-size: 0.9rem;">Modifica los parámetros aerodinámicos del vehículo para calcular su <strong>Velocidad Máxima (Newton-Raphson)</strong> y la <strong>Telemetría de Prueba (Simpson 1/3 + Diferenciación)</strong>:</p>
+            
+            <div class="sim-grid">
+                <div>
+                    <label>Fuerza de Tracción Motor (N):</label>
+                    <input type="number" id="fuerzaMotor" value="2200">
+                </div>
+                <div>
+                    <label>Coeficiente Arrastre (Cd):</label>
+                    <input type="number" id="cd" step="0.01" value="0.29">
+                </div>
+                <div>
+                    <label>Área Frontal Vehículo (m²):</label>
+                    <input type="number" id="area" step="0.1" value="2.2">
+                </div>
+                <div>
+                    <label>Masa del Vehículo (kg):</label>
+                    <input type="number" id="masa" value="1450">
+                </div>
+            </div>
+
+            <button class="btn-calc" onclick="calcularAutomotriz()">Ejecutar Métodos Numéricos</button>
+
+            <div class="resultado-sim" id="salidaSimulador">
+                Presiona "Ejecutar Métodos Numéricos" para obtener los resultados en tiempo real.
+            </div>
+        </div>
+
+        <h3>Código Completo del Proyecto Final (Python)</h3>
+        <div class="code-container">
+            <div class="code-header">
+                <span>proyecto_final_dinamica_vehicular.py</span>
+                <button class="copy-btn" onclick="copiarCodigo(this)">Copiar código</button>
+            </div>
+            <pre>import numpy as np
+
+# 1. TEMA 2 (Newton-Raphson): Velocidad terminal del vehículo
+# Ecuación de equilibrio: F_motor - 0.5 * rho * Cd * A * v^2 - Cr * m * g = 0
+rho = 1.225   # Densidad del aire (kg/m^3)
+Cd = 0.29     # Coeficiente aerodinámico (sedán deportivo)
+A = 2.2       # Área frontal (m^2)
+m = 1450      # Masa (kg)
+Cr = 0.015    # Coeficiente de rodadura
+g = 9.81      # Gravedad (m/s^2)
+F_motor = 2200 # Fuerza de tracción (N)
+
+def f_vel(v):
+    return F_motor - 0.5 * rho * Cd * A * (v**2) - Cr * m * g
+
+def df_vel(v):
+    return -rho * Cd * A * v
+
+v = 30.0 # Estimación inicial (m/s)
+for _ in range(20):
+    v = v - f_vel(v) / df_vel(v)
+
+print(f"Velocidad Terminal (Newton-Raphson): {v:.2f} m/s ({v*3.6:.2f} km/h)")
+
+# 2. TEMA 5 (Simpson 1/3 y Diferenciación): Telemetría de sensor de velocidad
+t = np.array([0, 1, 2, 3, 4])               # Tiempo (s)
+vel_sensor = np.array([0.0, 5.2, 11.4, 17.8, 23.5]) # Velocidad medida (m/s)
+h = 1.0
+
+# Distancia total recorrida (Integral de v dt por Simpson 1/3)
+distancia = (h / 3) * (vel_sensor[0] + 4*vel_sensor[1] + 2*vel_sensor[2] + 4*vel_sensor[3] + vel_sensor[4])
+
+# Aceleración instantánea en t = 2s (Diferencia finita centrada)
+acel_t2 = (vel_sensor[3] - vel_sensor[1]) / (2 * h)
+
+print(f"Distancia recorrida en 4s (Simpson 1/3): {distancia:.2f} m")
+print(f"Aceleración en t=2s (Diferencia Centrada): {acel_t2:.2f} m/s²")</pre>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p><strong>Portafolio Académico - Métodos Numéricos (SAC-1325)</strong></p>
+    <p>Ingeniería en Sistemas Automotrices • Desarrollado en HTML5, CSS3 y JavaScript</p>
+</footer>
+
+<script>
+    // Función para copiar código al portapapeles
+    function copiarCodigo(boton) {
+        const pre = boton.parentElement.nextElementSibling;
+        navigator.clipboard.writeText(pre.innerText).then(() => {
+            const textoOriginal = boton.innerText;
+            boton.innerText = "¡Copiado!";
+            boton.style.background = "#10b981";
+            setTimeout(() => {
+                boton.innerText = textoOriginal;
+                boton.style.background = "";
+            }, 2000);
+        });
+    }
+
+    // Simulador del Proyecto Final en JavaScript (Newton-Raphson + Simpson)
+    function calcularAutomotriz() {
+        const F = parseFloat(document.getElementById('fuerzaMotor').value);
+        const Cd = parseFloat(document.getElementById('cd').value);
+        const A = parseFloat(document.getElementById('area').value);
+        const m = parseFloat(document.getElementById('masa').value);
+        const rho = 1.225, Cr = 0.015, g = 9.81;
+
+        // Newton-Raphson para velocidad máxima
+        let v = 30.0;
+        let iteraciones = 0;
+        for (let i = 1; i <= 30; i++) {
+            iteraciones = i;
+            let fv = F - 0.5 * rho * Cd * A * (v * v) - Cr * m * g;
+            let dfv = -rho * Cd * A * v;
+            let vNext = v - fv / dfv;
+            if (Math.abs(vNext - v) < 1e-6) {
+                v = vNext;
+                break;
+            }
+            v = vNext;
+        }
+
+        const salida = document.getElementById('salidaSimulador');
+        if (isNaN(v) || v <= 0) {
+            salida.innerHTML = "⚠️ La fuerza del motor es insuficiente para vencer la resistencia a la rodadura.";
+            return;
+        }
+
+        // Simulación de curva de aceleración 0 a 4s para Simpson 1/3
+        const a_inicial = (F - Cr * m * g) / m;
+        const v_t = [0, a_inicial * 0.95, a_inicial * 1.85, a_inicial * 2.70, a_inicial * 3.50];
+        const distancia = (1 / 3) * (v_t[0] + 4 * v_t[1] + 2 * v_t[2] + 4 * v_t[3] + v_t[4]);
+        const aceleracion_t2 = (v_t[3] - v_t[1]) / 2.0;
+
+        salida.innerHTML = `
+            ✅ <strong>Velocidad Terminal (Newton-Raphson en ${iteraciones} iteraciones):</strong> ${v.toFixed(2)} m/s (${(v * 3.6).toFixed(2)} km/h)<br>
+            ✅ <strong>Distancia recorrida en prueba de 4s (Regla de Simpson 1/3):</strong> ${distancia.toFixed(2)} metros<br>
+            ✅ <strong>Aceleración instantánea en t = 2s (Diferencia Centrada):</strong> ${aceleracion_t2.toFixed(2)} m/s²
+        `;
+    }
+</script>
+
+</body>
+</html>
