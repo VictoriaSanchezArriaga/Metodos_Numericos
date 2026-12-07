@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Integral: Métodos Numéricos (SAC-1325)</title>
+    <title>Portafolio Interactivo y Animado: Métodos Numéricos (SAC-1325)</title>
     <style>
         :root {
             --primary: #1b396a;
@@ -13,7 +13,6 @@
             --bg: #f0f2f5;
             --card: #ffffff;
             --text: #1f2937;
-            --muted: #6b7280;
             --code-bg: #1e1e2e;
             --code-text: #cdd6f4;
         }
@@ -34,7 +33,7 @@
         .badge {
             display: inline-block;
             background: rgba(255,255,255,0.15);
-            padding: 0.3rem 0.8rem;
+            padding: 0.35rem 0.9rem;
             border-radius: 20px;
             font-size: 0.85rem;
             margin-top: 0.8rem;
@@ -113,6 +112,58 @@
             margin-bottom: 1.5rem;
         }
         .apuntes-box p { margin-bottom: 0.6rem; font-size: 0.95rem; }
+
+        /* Animation Canvas Box */
+        .anim-box {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border: 2px solid #334155;
+            text-align: center;
+        }
+        .anim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 0.6rem;
+        }
+        .anim-title { font-weight: 700; color: #38bdf8; font-size: 1rem; }
+        .anim-controls button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.35rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 0.3rem;
+        }
+        .anim-controls button:hover { background: #1d4ed8; }
+        .anim-controls button.btn-reset { background: #475569; }
+        .anim-controls button.btn-reset:hover { background: #334155; }
+        canvas {
+            background: #020617;
+            border-radius: 6px;
+            width: 100%;
+            max-width: 760px;
+            height: 260px;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #1e293b;
+        }
+        .anim-caption {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-top: 0.6rem;
+            font-family: 'Consolas', monospace;
+        }
 
         /* Ejemplos Grid */
         .ejemplos-grid {
@@ -242,7 +293,7 @@
 <header>
     <h1>Portafolio Digital y Apuntes: Métodos Numéricos</h1>
     <p>Asignatura: SAC-1325 | Ingeniería en Sistemas Automotrices</p>
-    <span class="badge">TecNM • Apuntes + Códigos Python + 25 Ejemplos + Proyecto Final</span>
+    <span class="badge">TecNM • Apuntes + Códigos Python + 25 Ejemplos + 6 Animaciones Interactivas</span>
 </header>
 
 <nav>
@@ -276,31 +327,44 @@
             <p><strong>Tipos de Errores:</strong> El <em>error de redondeo</em> ocurre porque las computadoras usan un número finito de bits para representar números reales. El <em>error de truncamiento</em> resulta al usar una aproximación en lugar de un procedimiento matemático exacto (por ejemplo, cortar una Serie de Taylor).</p>
         </div>
 
+        <!-- ANIMACIÓN TEMA 1 -->
+        <div class="anim-box">
+            <div class="anim-header">
+                <span class="anim-title">Animación 1: Convergencia de Serie de Taylor para sin(x) y Reducción del Error</span>
+                <div class="anim-controls">
+                    <button onclick="anim1AgregarTermino()">+ Agregar Término</button>
+                    <button class="btn-reset" onclick="anim1Reset()">Reiniciar</button>
+                </div>
+            </div>
+            <canvas id="canvasTema1" width="760" height="260"></canvas>
+            <div class="anim-caption" id="capTema1">Términos activos: 1 | Aproximación: P1(x) = x</div>
+        </div>
+
         <h3>5 Ejemplos Resueltos</h3>
         <div class="ejemplos-grid">
             <div class="ejemplo-card">
                 <h4>Ejemplo 1: Error Verdadero y Relativo</h4>
-                <p>Al medir la resistencia de un inyector, el valor real es $14.5\ \Omega$ y el multímetro marca $14.2\ \Omega$.</p>
+                <p>Al medir la resistencia de un inyector, el valor real es 14.5 Ω y el multímetro marca 14.2 Ω.</p>
                 <span class="formula">Et = |14.5 - 14.2| = 0.3 Ω<br>εt = (0.3 / 14.5) × 100% = 2.07%</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 2: Error por Truncamiento</h4>
-                <p>Aproximar $e^{0.5}$ con 3 términos de Taylor ($1 + x + x^2/2!$):</p>
+                <p>Aproximar e^0.5 con 3 términos de Taylor (1 + x + x²/2!):</p>
                 <span class="formula">Aprox = 1 + 0.5 + 0.125 = 1.625<br>Real = 1.64872 → Et = 0.02372</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 3: Error por Redondeo</h4>
-                <p>Representar $\sqrt{2} = 1.41421356...$ a 3 cifras decimales:</p>
+                <p>Representar √2 = 1.41421356... a 3 cifras decimales:</p>
                 <span class="formula">Aprox = 1.414<br>Ea = |1.41421 - 1.414| = 0.00021</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 4: Error Aproximado Iterativo</h4>
-                <p>En un algoritmo iterativo: $x_1 = 3.00$ y $x_2 = 3.12$.</p>
+                <p>En un algoritmo iterativo: x₁ = 3.00 y x₂ = 3.12.</p>
                 <span class="formula">εa = |(3.12 - 3.00) / 3.12| × 100% = 3.846%</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 5: Criterio de Scarborough</h4>
-                <p>Tolerancia porcentual necesaria para asegurar $n = 4$ cifras significativas:</p>
+                <p>Tolerancia porcentual necesaria para asegurar n = 4 cifras significativas:</p>
                 <span class="formula">εs = (0.5 × 10^(2 - 4))% = 0.005%</span>
             </div>
         </div>
@@ -345,35 +409,48 @@ for n in range(1, 6):
 
         <h3>Apuntes del Curso</h3>
         <div class="apuntes-box">
-            <p><strong>Métodos Cerrados (Bisección y Regla Falsa):</strong> Requieren dos valores iniciales $[a, b]$ que encierren la raíz, cumpliendo el teorema de Bolzano: $f(a)\cdot f(b) < 0$. Siempre convergen, aunque de forma lenta.</p>
+            <p><strong>Métodos Cerrados (Bisección y Regla Falsa):</strong> Requieren dos valores iniciales [a, b] que encierren la raíz, cumpliendo el teorema de Bolzano: f(a)·f(b) &lt; 0. Siempre convergen, aunque de forma lenta.</p>
             <p><strong>Métodos Abiertos (Newton-Raphson y Secante):</strong> Requieren uno o dos valores iniciales que no necesariamente encierran la raíz. Tienen convergencia cuadrática (muy rápida), pero pueden divergir si la derivada es cercana a cero.</p>
+        </div>
+
+        <!-- ANIMACIÓN TEMA 2 -->
+        <div class="anim-box">
+            <div class="anim-header">
+                <span class="anim-title">Animación 2: Tangentes Sucesivas de Newton-Raphson para f(x) = x² - 2</span>
+                <div class="anim-controls">
+                    <button onclick="anim2SiguientePaso()">Siguiente Iteración</button>
+                    <button class="btn-reset" onclick="anim2Reset()">Reiniciar (x₀ = 2.8)</button>
+                </div>
+            </div>
+            <canvas id="canvasTema2" width="760" height="260"></canvas>
+            <div class="anim-caption" id="capTema2">Iteración 0: x₀ = 2.80000 | Raíz real √2 ≈ 1.41421</div>
         </div>
 
         <h3>5 Ejemplos Resueltos</h3>
         <div class="ejemplos-grid">
             <div class="ejemplo-card">
                 <h4>Ejemplo 1: Método de Bisección</h4>
-                <p>Raíz de $f(x) = x^2 - 9$ en el intervalo $[2, 4]$:</p>
+                <p>Raíz de f(x) = x² - 9 en el intervalo [2, 4]:</p>
                 <span class="formula">xr = (2 + 4) / 2 = 3.0 → f(3) = 0 (Raíz exacta)</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 2: Regla Falsa</h4>
-                <p>$f(x) = x^3 - 2x - 5$ en $[2, 3]$ ($f(2)=-1, f(3)=16$):</p>
+                <p>f(x) = x³ - 2x - 5 en [2, 3] (f(2)=-1, f(3)=16):</p>
                 <span class="formula">xr = 3 - [16(2 - 3)] / (-1 - 16) = 2.0588</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 3: Newton-Raphson</h4>
-                <p>$f(x) = e^{-x} - x$, $f'(x) = -e^{-x} - 1$, con $x_0 = 0$:</p>
+                <p>f(x) = e^(-x) - x, f'(x) = -e^(-x) - 1, con x₀ = 0:</p>
                 <span class="formula">x1 = 0 - (1 - 0)/(-1 - 1) = 0.5 → Converge a 0.5671</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 4: Método de la Secante</h4>
-                <p>$f(x) = x^2 - 5$ con $x_0 = 2$ y $x_1 = 3$:</p>
+                <p>f(x) = x² - 5 con x₀ = 2 y x₁ = 3:</p>
                 <span class="formula">x2 = 3 - [4(2 - 3)] / (-1 - 4) = 2.2 (Real: 2.236)</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 5: Raíces Múltiples</h4>
-                <p>$f(x) = (x - 2)^2(x + 1)$ tiene raíz doble en $x=2$. Usando Newton modificado:</p>
+                <p>f(x) = (x - 2)²(x + 1) tiene raíz doble en x=2. Usando Newton modificado:</p>
                 <span class="formula">x_{i+1} = x_i - [f(x)f'(x)] / ([f'(x)]² - f(x)f''(x))</span>
             </div>
         </div>
@@ -417,30 +494,43 @@ for i in range(1, 15):
 
         <h3>Apuntes del Curso</h3>
         <div class="apuntes-box">
-            <p><strong>Métodos Directos (Gauss, Gauss-Jordan, LU):</strong> Encuentran la solución exacta (salvo errores de redondeo) en un número finito de pasos. La descomposición $A = LU$ es ideal cuando se necesita resolver el mismo sistema para múltiples vectores independientes $B$.</p>
+            <p><strong>Métodos Directos (Gauss, Gauss-Jordan, LU):</strong> Encuentran la solución exacta (salvo errores de redondeo) en un número finito de pasos. La descomposición A = LU es ideal cuando se necesita resolver el mismo sistema para múltiples vectores independientes B.</p>
             <p><strong>Métodos Iterativos (Gauss-Seidel):</strong> Parten de un vector inicial y actualizan cada incógnita usando los valores más recientes. Requieren que la matriz sea <em>diagonalmente dominante</em> para garantizar convergencia.</p>
+        </div>
+
+        <!-- ANIMACIÓN TEMA 3 -->
+        <div class="anim-box">
+            <div class="anim-header">
+                <span class="anim-title">Animación 3: Trayectoria Iterativa de Gauss-Seidel hacia la Intersección (x=2, y=1)</span>
+                <div class="anim-controls">
+                    <button onclick="anim3Iterar()">Ejecutar Iteración</button>
+                    <button class="btn-reset" onclick="anim3Reset()">Reiniciar (0, 0)</button>
+                </div>
+            </div>
+            <canvas id="canvasTema3" width="760" height="260"></canvas>
+            <div class="anim-caption" id="capTema3">Sistema: 4x + y = 9; x + 3y = 5 | Punto actual: (0.000, 0.000)</div>
         </div>
 
         <h3>5 Ejemplos Resueltos</h3>
         <div class="ejemplos-grid">
             <div class="ejemplo-card">
                 <h4>Ejemplo 1: Eliminación Gaussiana</h4>
-                <p>Sistema: $2x + y = 5$ y $4x - y = 1$. Eliminando $x$ en Fila 2:</p>
+                <p>Sistema: 2x + y = 5 y 4x - y = 1. Eliminando x en Fila 2:</p>
                 <span class="formula">-3y = -9 → y = 3; Sustituyendo: x = 1</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 2: Gauss-Jordan</h4>
-                <p>Transformación de matriz aumentada $[A|B]$ a matriz identidad $[I|X]$:</p>
+                <p>Transformación de matriz aumentada [A|B] a matriz identidad [I|X]:</p>
                 <span class="formula">[1 0 | 1]<br>[0 1 | 3] → x = 1, y = 3</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 3: Gauss-Seidel</h4>
-                <p>$4x + y = 9$; $x + 3y = 7$. Inicio $(0,0)$, Iteración 1:</p>
+                <p>4x + y = 9; x + 3y = 7. Inicio (0,0), Iteración 1:</p>
                 <span class="formula">x = (9 - 0)/4 = 2.25; y = (7 - 2.25)/3 = 1.583</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 4: Factorización LU</h4>
-                <p>Descomponer $A = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}$ en triangular inferior $L$ y superior $U$:</p>
+                <p>Descomponer A = [[2, 1], [4, 3]] en triangular inferior L y superior U:</p>
                 <span class="formula">L = [[1, 0], [2, 1]] | U = [[2, 1], [0, 1]]</span>
             </div>
             <div class="ejemplo-card">
@@ -496,31 +586,44 @@ print("Solución [x1, x2, x3]:", np.round(A[:, -1], 4))</pre>
             <p><strong>Regresión (Mínimos Cuadrados):</strong> Se utiliza cuando los datos contienen ruido experimental (como lecturas de sensores). Busca minimizar la suma de los cuadrados de los residuos sin obligar a la curva a pasar por cada punto.</p>
         </div>
 
+        <!-- ANIMACIÓN TEMA 4 -->
+        <div class="anim-box">
+            <div class="anim-header">
+                <span class="anim-title">Animación 4: Polinomio Interpolador de Lagrange en Tiempo Real (Haz clic para mover nodos)</span>
+                <div class="anim-controls">
+                    <button onclick="anim4Aleatorizar()">Nuevos Datos Sensor</button>
+                    <button class="btn-reset" onclick="anim4Reset()">Restaurar Curva</button>
+                </div>
+            </div>
+            <canvas id="canvasTema4" width="760" height="260"></canvas>
+            <div class="anim-caption" id="capTema4">Curva cúbica de Lagrange pasando exactamente por los 4 puntos de calibración</div>
+        </div>
+
         <h3>5 Ejemplos Resueltos</h3>
         <div class="ejemplos-grid">
             <div class="ejemplo-card">
                 <h4>Ejemplo 1: Interpolación de Newton</h4>
-                <p>Estimar $\ln(2)$ usando $(1, 0)$ y $(4, 1.3863)$:</p>
+                <p>Estimar ln(2) usando (1, 0) y (4, 1.3863):</p>
                 <span class="formula">f1(2) = 0 + [(1.3863 - 0)/(4 - 1)](2 - 1) = 0.4621</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 2: Polinomio de Lagrange</h4>
-                <p>Dados $(1, 3)$ y $(3, 7)$, estimar $y$ en $x = 2$:</p>
+                <p>Dados (1, 3) y (3, 7), estimar y en x = 2:</p>
                 <span class="formula">f(2) = 3*(2-3)/(1-3) + 7*(2-1)/(3-1) = 5.0</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 3: Interpolación Polinomial</h4>
-                <p>Ajustar parábola $y = a_0 + a_1 x + a_2 x^2$ a $(0,1), (1,3), (2,7)$:</p>
+                <p>Ajustar parábola y = a₀ + a₁x + a₂x² a (0,1), (1,3), (2,7):</p>
                 <span class="formula">P(x) = 1 + x + x²</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 4: Regresión Lineal</h4>
-                <p>Puntos $(1,2), (2,3), (3,5)$ ajustados por mínimos cuadrados:</p>
+                <p>Puntos (1,2), (2,3), (3,5) ajustados por mínimos cuadrados:</p>
                 <span class="formula">y = 0.333 + 1.5x (r² = 0.964)</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 5: Regresión Múltiple</h4>
-                <p>Consumo $y$ en función de velocidad $x_1$ y peso $x_2$:</p>
+                <p>Consumo y en función de velocidad x₁ y peso x₂:</p>
                 <span class="formula">y = a0 + a1*x1 + a2*x2 (Sistema normal 3×3)</span>
             </div>
         </div>
@@ -571,34 +674,47 @@ print(f"Temperatura estimada a 3.0V: {lagrange(3.0, x_datos, y_datos):.2f} °C")
         <h3>Apuntes del Curso</h3>
         <div class="apuntes-box">
             <p><strong>Fórmulas de Newton-Cotes:</strong> Reemplazan una función compleja o un conjunto de datos tabulados con un polinomio de aproximación fácil de integrar. La <em>Regla Trapezoidal</em> usa polinomios de primer grado, mientras que <em>Simpson 1/3</em> usa parábolas (segundo grado).</p>
-            <p><strong>Diferenciación y Richardson:</strong> Las diferencias finitas centradas ofrecen un error de orden $O(h^2)$. La <em>Extrapolación de Richardson</em> combina dos estimaciones con diferente tamaño de paso ($h$ y $h/2$) para cancelar términos de error y alcanzar orden $O(h^4)$.</p>
+            <p><strong>Diferenciación y Richardson:</strong> Las diferencias finitas centradas ofrecen un error de orden O(h²). La <em>Extrapolación de Richardson</em> combina dos estimaciones con diferente tamaño de paso (h y h/2) para cancelar términos de error y alcanzar orden O(h⁴).</p>
+        </div>
+
+        <!-- ANIMACIÓN TEMA 5 -->
+        <div class="anim-box">
+            <div class="anim-header">
+                <span class="anim-title">Animación 5: Integración Numérica por Regla Trapezoidal Compuesta (Aumento de Subintervalos n)</span>
+                <div class="anim-controls">
+                    <button onclick="anim5SubirN()">Duplicar Trapecios (n × 2)</button>
+                    <button class="btn-reset" onclick="anim5Reset()">Reiniciar (n = 2)</button>
+                </div>
+            </div>
+            <canvas id="canvasTema5" width="760" height="260"></canvas>
+            <div class="anim-caption" id="capTema5">Subintervalos n = 2 | Área Aproximada: 1.5708 | Área Exacta: 2.0000</div>
         </div>
 
         <h3>5 Ejemplos Resueltos</h3>
         <div class="ejemplos-grid">
             <div class="ejemplo-card">
                 <h4>Ejemplo 1: Regla Trapezoidal</h4>
-                <p>Integrar $f(x) = x^2$ en el intervalo $[0, 2]$:</p>
+                <p>Integrar f(x) = x² en el intervalo [0, 2]:</p>
                 <span class="formula">I = (2 - 0) * [0² + 2²] / 2 = 4.0 (Exacto: 2.667)</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 2: Regla de Simpson 1/3</h4>
-                <p>Integrar $f(x) = x^2$ en $[0, 2]$ con $h=1$ ($x = 0, 1, 2$):</p>
+                <p>Integrar f(x) = x² en [0, 2] con h=1 (x = 0, 1, 2):</p>
                 <span class="formula">I = (1/3) * [0 + 4(1) + 4] = 8/3 = 2.6667</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 3: Regla de Simpson 3/8</h4>
-                <p>Integración cúbica con 4 puntos equidistantes ($3$ intervalos):</p>
+                <p>Integración cúbica con 4 puntos equidistantes (3 intervalos):</p>
                 <span class="formula">I = (3h/8) * [f(x0) + 3f(x1) + 3f(x2) + f(x3)]</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 4: Diferencia Centrada (High Accuracy)</h4>
-                <p>Derivar $f(x) = x^3$ en $x = 2$ con paso $h = 0.1$:</p>
+                <p>Derivar f(x) = x³ en x = 2 con paso h = 0.1:</p>
                 <span class="formula">f'(2) ≈ [f(2.1) - f(1.9)] / 0.2 = 12.01 (Exacto: 12)</span>
             </div>
             <div class="ejemplo-card">
                 <h4>Ejemplo 5: Extrapolación de Richardson</h4>
-                <p>Combinar derivadas $D(h_1)=12.04$ y $D(h_2)=12.01$:</p>
+                <p>Combinar derivadas D(h₁)=12.04 y D(h₂)=12.01:</p>
                 <span class="formula">D = (4/3)*(12.01) - (1/3)*(12.04) = 12.0000</span>
             </div>
         </div>
@@ -627,12 +743,12 @@ print(f"Integral aproximada: {integral:.6f} | Valor exacto: 2.000000")</pre>
         <h2>Proyecto Final: Área de Aplicación en Sistemas Automotrices</h2>
         
         <p><strong>Título del Proyecto:</strong> <em>Cálculo de Velocidad Terminal, Distancia Recorrida y Aceleración Vehicular mediante Métodos Numéricos.</em></p>
-        <p style="margin-top: 0.5rem;">En la ingeniería automotriz, el desempeño longitudinal de un vehículo se modela mediante ecuaciones no lineales (resistencia aerodinámica proporcional a $v^2$) y señales discretas obtenidas por sensores de rueda (ABS/VSS) cada $\Delta t$ segundos.</p>
+        <p style="margin-top: 0.5rem;">En la ingeniería automotriz, el desempeño longitudinal de un vehículo se modela mediante ecuaciones no lineales (resistencia aerodinámica proporcional a v²) y señales discretas obtenidas por sensores de rueda (ABS/VSS) cada Δt segundos.</p>
 
-        <!-- Simulador Interactivo para presentar en clase -->
+        <!-- Simulador Interactivo + Animación Vehicular -->
         <div class="simulador-box">
-            <h3>Simulador Interactivo en Vivo (Para Exposición en Clase)</h3>
-            <p style="font-size: 0.9rem;">Modifica los parámetros aerodinámicos del vehículo para calcular su <strong>Velocidad Máxima (Newton-Raphson)</strong> y la <strong>Telemetría de Prueba (Simpson 1/3 + Diferenciación)</strong>:</p>
+            <h3>Simulador y Animación Dinámica del Vehículo (Exposición en Clase)</h3>
+            <p style="font-size: 0.9rem;">Modifica los parámetros aerodinámicos del vehículo para visualizar la prueba de aceleración en pista y calcular su <strong>Velocidad Máxima (Newton-Raphson)</strong> y <strong>Telemetría (Simpson 1/3 + Diferenciación)</strong>:</p>
             
             <div class="sim-grid">
                 <div>
@@ -653,10 +769,14 @@ print(f"Integral aproximada: {integral:.6f} | Valor exacto: 2.000000")</pre>
                 </div>
             </div>
 
-            <button class="btn-calc" onclick="calcularAutomotriz()">Ejecutar Métodos Numéricos</button>
+            <button class="btn-calc" onclick="calcularAutomotriz()">Ejecutar Simulación Numérica en Vivo</button>
+
+            <div class="anim-box" style="margin-top: 1rem;">
+                <canvas id="canvasProyecto" width="760" height="160" style="height: 160px;"></canvas>
+            </div>
 
             <div class="resultado-sim" id="salidaSimulador">
-                Presiona "Ejecutar Métodos Numéricos" para obtener los resultados en tiempo real.
+                Presiona "Ejecutar Simulación Numérica en Vivo" para ver la animación del vehículo y los cálculos.
             </div>
         </div>
 
@@ -710,11 +830,13 @@ print(f"Aceleración en t=2s (Diferencia Centrada): {acel_t2:.2f} m/s²")</pre>
 
 <footer>
     <p><strong>Portafolio Académico - Métodos Numéricos (SAC-1325)</strong></p>
-    <p>Ingeniería en Sistemas Automotrices • Desarrollado en HTML5, CSS3 y JavaScript</p>
+    <p>Ingeniería en Sistemas Automotrices • Desarrollado en HTML5, CSS3, JavaScript y Canvas</p>
 </footer>
 
 <script>
-    // Función para copiar código al portapapeles
+    // =========================================================================
+    // UTILIDAD: COPIAR CÓDIGO
+    // =========================================================================
     function copiarCodigo(boton) {
         const pre = boton.parentElement.nextElementSibling;
         navigator.clipboard.writeText(pre.innerText).then(() => {
@@ -728,7 +850,370 @@ print(f"Aceleración en t=2s (Diferencia Centrada): {acel_t2:.2f} m/s²")</pre>
         });
     }
 
-    // Simulador del Proyecto Final en JavaScript (Newton-Raphson + Simpson)
+    // =========================================================================
+    // ANIMACIÓN 1: SERIE DE TAYLOR PARA SIN(X)
+    // =========================================================================
+    let terminosTaylor = 1;
+    function factorial(n) { return n <= 1 ? 1 : n * factorial(n - 1); }
+    function taylorSin(x, terms) {
+        let sum = 0;
+        for (let k = 0; k < terms; k++) {
+            let exp = 2 * k + 1;
+            sum += Math.pow(-1, k) * Math.pow(x, exp) / factorial(exp);
+        }
+        return sum;
+    }
+    function dibujarAnim1() {
+        const c = document.getElementById('canvasTema1');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        const ox = c.width / 2, oy = c.height / 2;
+        const scaleX = 55, scaleY = 55;
+
+        // Ejes
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(c.width, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, c.height); ctx.stroke();
+
+        // Función Real sin(x)
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 0; px <= c.width; px += 2) {
+            let x = (px - ox) / scaleX;
+            let py = oy - Math.sin(x) * scaleY;
+            px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Aproximación Taylor
+        ctx.strokeStyle = '#f97316'; ctx.lineWidth = 2.5;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        for (let px = 0; px <= c.width; px += 2) {
+            let x = (px - ox) / scaleX;
+            let y = taylorSin(x, terminosTaylor);
+            let py = oy - y * scaleY;
+            if (py >= -50 && py <= c.height + 50) {
+                px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+            }
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Leyenda
+        ctx.fillStyle = '#38bdf8'; ctx.font = '13px sans-serif';
+        ctx.fillText('— Función Real: sin(x)', 20, 25);
+        ctx.fillStyle = '#f97316';
+        ctx.fillText(`-- Polinomio Taylor (${terminosTaylor} térm.)`, 20, 45);
+    }
+    function anim1AgregarTermino() {
+        terminosTaylor = terminosTaylor < 7 ? terminosTaylor + 1 : 1;
+        dibujarAnim1();
+        document.getElementById('capTema1').innerText = `Términos activos: ${terminosTaylor} | Grado del polinomio: ${2*terminosTaylor - 1}`;
+    }
+    function anim1Reset() {
+        terminosTaylor = 1;
+        dibujarAnim1();
+        document.getElementById('capTema1').innerText = `Términos activos: 1 | Aproximación: P1(x) = x`;
+    }
+
+    // =========================================================================
+    // ANIMACIÓN 2: NEWTON-RAPHSON F(X) = X^2 - 2
+    // =========================================================================
+    let nrIter = 0;
+    let nrX = 2.8;
+    function dibujarAnim2() {
+        const c = document.getElementById('canvasTema2');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        const ox = 120, oy = 210;
+        const scaleX = 180, scaleY = 25;
+
+        // Ejes
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(c.width, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, c.height); ctx.stroke();
+
+        // Curva f(x) = x^2 - 2
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 0; px <= c.width; px += 2) {
+            let x = (px - ox) / scaleX;
+            let y = x * x - 2;
+            let py = oy - y * scaleY;
+            px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Raíz real sqrt(2)
+        let rx = ox + Math.sqrt(2) * scaleX;
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath(); ctx.arc(rx, oy, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText('Raíz √2', rx - 20, oy + 20);
+
+        // Punto actual xi y tangente
+        let fx = nrX * nrX - 2;
+        let dfx = 2 * nrX;
+        let nextX = nrX - fx / dfx;
+
+        let px = ox + nrX * scaleX;
+        let py = oy - fx * scaleY;
+        let pNextX = ox + nextX * scaleX;
+
+        // Línea vertical punteada a la curva
+        ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(px, oy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Recta tangente
+        ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(pNextX, oy); ctx.stroke();
+
+        // Puntos
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath(); ctx.arc(pNextX, oy, 5, 0, Math.PI * 2); ctx.fill();
+    }
+    function anim2SiguientePaso() {
+        let fx = nrX * nrX - 2;
+        let dfx = 2 * nrX;
+        nrX = nrX - fx / dfx;
+        nrIter++;
+        dibujarAnim2();
+        let err = Math.abs((nrX - Math.sqrt(2)) / Math.sqrt(2)) * 100;
+        document.getElementById('capTema2').innerText = `Iteración ${nrIter}: x${nrIter} = ${nrX.toFixed(6)} | Error real: ${err.toFixed(4)}%`;
+    }
+    function anim2Reset() {
+        nrIter = 0; nrX = 2.8;
+        dibujarAnim2();
+        document.getElementById('capTema2').innerText = `Iteración 0: x₀ = 2.80000 | Raíz real √2 ≈ 1.41421`;
+    }
+
+    // =========================================================================
+    // ANIMACIÓN 3: GAUSS-SEIDEL 2X2
+    // =========================================================================
+    let gsPuntos = [{x: 0, y: 0}];
+    function dibujarAnim3() {
+        const c = document.getElementById('canvasTema3');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        const ox = 150, oy = 220;
+        const scale = 65;
+
+        // Ejes
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(c.width, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, c.height); ctx.stroke();
+
+        // Recta 1: 4x + y = 9 => y = 9 - 4x
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ox + 1.5 * scale, oy - (9 - 6) * scale);
+        ctx.lineTo(ox + 2.5 * scale, oy - (9 - 10) * scale);
+        ctx.stroke();
+
+        // Recta 2: x + 3y = 5 => y = (5 - x)/3
+        ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ox - 0.5 * scale, oy - ((5 + 0.5)/3) * scale);
+        ctx.lineTo(ox + 5.0 * scale, oy - ((5 - 5)/3) * scale);
+        ctx.stroke();
+
+        // Trayectoria escalonada de Gauss-Seidel
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        gsPuntos.forEach((p, idx) => {
+            let px = ox + p.x * scale;
+            let py = oy - p.y * scale;
+            idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        gsPuntos.forEach(p => {
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath(); ctx.arc(ox + p.x * scale, oy - p.y * scale, 4, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Solución (2, 1)
+        ctx.fillStyle = '#22c55e';
+        ctx.beginPath(); ctx.arc(ox + 2 * scale, oy - 1 * scale, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText('Solución (2, 1)', ox + 2 * scale + 10, oy - 1 * scale - 8);
+    }
+    function anim3Iterar() {
+        let ult = gsPuntos[gsPuntos.length - 1];
+        let nx = (9 - ult.y) / 4;
+        gsPuntos.push({x: nx, y: ult.y}); // Paso horizontal
+        let ny = (5 - nx) / 3;
+        gsPuntos.push({x: nx, y: ny}); // Paso vertical
+        dibujarAnim3();
+        document.getElementById('capTema3').innerText = `Iteración ${(gsPuntos.length - 1)/2}: x = ${nx.toFixed(4)}, y = ${ny.toFixed(4)}`;
+    }
+    function anim3Reset() {
+        gsPuntos = [{x: 0, y: 0}];
+        dibujarAnim3();
+        document.getElementById('capTema3').innerText = `Sistema: 4x + y = 9; x + 3y = 5 | Punto actual: (0.000, 0.000)`;
+    }
+
+    // =========================================================================
+    // ANIMACIÓN 4: INTERPOLACIÓN DE LAGRANGE INTERACTIVA
+    // =========================================================================
+    let nodosLagrange = [
+        {x: 100, y: 190},
+        {x: 280, y: 80},
+        {x: 480, y: 180},
+        {x: 660, y: 60}
+    ];
+    function evalLagrangeCanvas(xEval) {
+        let total = 0;
+        for (let i = 0; i < nodosLagrange.length; i++) {
+            let term = nodosLagrange[i].y;
+            for (let j = 0; j < nodosLagrange.length; j++) {
+                if (i !== j) {
+                    term *= (xEval - nodosLagrange[j].x) / (nodosLagrange[i].x - nodosLagrange[j].x);
+                }
+            }
+            total += term;
+        }
+        return total;
+    }
+    function dibujarAnim4() {
+        const c = document.getElementById('canvasTema4');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        // Curva interpoladora
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let px = 40; px <= 720; px += 3) {
+            let py = evalLagrangeCanvas(px);
+            px === 40 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        // Nodos
+        nodosLagrange.forEach((p, i) => {
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f8fafc'; ctx.font = '12px sans-serif';
+            ctx.fillText(`P${i+1}`, p.x - 8, p.y - 12);
+        });
+    }
+    function anim4Aleatorizar() {
+        nodosLagrange.forEach(p => { p.y = 40 + Math.random() * 180; });
+        dibujarAnim4();
+    }
+    function anim4Reset() {
+        nodosLagrange = [{x: 100, y: 190}, {x: 280, y: 80}, {x: 480, y: 180}, {x: 660, y: 60}];
+        dibujarAnim4();
+    }
+
+    // =========================================================================
+    // ANIMACIÓN 5: REGLA TRAPEZOIDAL COMPUESTA PARA SIN(X) EN [0, PI]
+    // =========================================================================
+    let trapN = 2;
+    function dibujarAnim5() {
+        const c = document.getElementById('canvasTema5');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        const ox = 80, oy = 220;
+        const widthPx = 600, heightPx = 170;
+        const a = 0, b = Math.PI;
+        const h = (b - a) / trapN;
+
+        // Trapecios
+        let areaSum = 0;
+        for (let i = 0; i < trapN; i++) {
+            let x0 = a + i * h;
+            let x1 = a + (i + 1) * h;
+            let y0 = Math.sin(x0);
+            let y1 = Math.sin(x1);
+            areaSum += (h / 2) * (y0 + y1);
+
+            let px0 = ox + (x0 / Math.PI) * widthPx;
+            let px1 = ox + (x1 / Math.PI) * widthPx;
+            let py0 = oy - y0 * heightPx;
+            let py1 = oy - y1 * heightPx;
+
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(px0, oy);
+            ctx.lineTo(px0, py0);
+            ctx.lineTo(px1, py1);
+            ctx.lineTo(px1, oy);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+        }
+
+        // Curva real sin(x)
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 0; px <= widthPx; px += 2) {
+            let x = (px / widthPx) * Math.PI;
+            let py = oy - Math.sin(x) * heightPx;
+            px === 0 ? ctx.moveTo(ox + px, py) : ctx.lineTo(ox + px, py);
+        }
+        ctx.stroke();
+
+        document.getElementById('capTema5').innerText = `Subintervalos n = ${trapN} | Área Trapecios: ${areaSum.toFixed(4)} | Área Exacta: 2.0000`;
+    }
+    function anim5SubirN() {
+        trapN = trapN < 32 ? trapN * 2 : 2;
+        dibujarAnim5();
+    }
+    function anim5Reset() {
+        trapN = 2;
+        dibujarAnim5();
+    }
+
+    // =========================================================================
+    // ANIMACIÓN PROYECTO FINAL: DINÁMICA VEHICULAR EN PISTA
+    // =========================================================================
+    let carAnimId = null;
+    function dibujarAutoEnPista(posX, velocidadKmh) {
+        const c = document.getElementById('canvasProyecto');
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+
+        // Carretera
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, 115, c.width, 35);
+        ctx.strokeStyle = '#facc15';
+        ctx.setLineDash([20, 15]);
+        ctx.beginPath(); ctx.moveTo(0, 132); ctx.lineTo(c.width, 132); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Chasis del auto
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.roundRect(posX, 82, 95, 24, 6);
+        ctx.fill();
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.roundRect(posX + 18, 66, 52, 18, 5);
+        ctx.fill();
+
+        // Llantas
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(posX + 20, 108, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(posX + 75, 108, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#94a3b8';
+        ctx.beginPath(); ctx.arc(posX + 20, 108, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(posX + 75, 108, 5, 0, Math.PI * 2); ctx.fill();
+
+        // Telemetría HUD
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 14px Consolas, monospace';
+        ctx.fillText(`TELEMETRÍA ECU | V_max: ${velocidadKmh.toFixed(1)} km/h`, 20, 30);
+    }
+
     function calcularAutomotriz() {
         const F = parseFloat(document.getElementById('fuerzaMotor').value);
         const Cd = parseFloat(document.getElementById('cd').value);
@@ -736,7 +1221,6 @@ print(f"Aceleración en t=2s (Diferencia Centrada): {acel_t2:.2f} m/s²")</pre>
         const m = parseFloat(document.getElementById('masa').value);
         const rho = 1.225, Cr = 0.015, g = 9.81;
 
-        // Newton-Raphson para velocidad máxima
         let v = 30.0;
         let iteraciones = 0;
         for (let i = 1; i <= 30; i++) {
@@ -757,18 +1241,41 @@ print(f"Aceleración en t=2s (Diferencia Centrada): {acel_t2:.2f} m/s²")</pre>
             return;
         }
 
-        // Simulación de curva de aceleración 0 a 4s para Simpson 1/3
         const a_inicial = (F - Cr * m * g) / m;
         const v_t = [0, a_inicial * 0.95, a_inicial * 1.85, a_inicial * 2.70, a_inicial * 3.50];
         const distancia = (1 / 3) * (v_t[0] + 4 * v_t[1] + 2 * v_t[2] + 4 * v_t[3] + v_t[4]);
         const aceleracion_t2 = (v_t[3] - v_t[1]) / 2.0;
+        const vKmh = v * 3.6;
 
         salida.innerHTML = `
-            ✅ <strong>Velocidad Terminal (Newton-Raphson en ${iteraciones} iteraciones):</strong> ${v.toFixed(2)} m/s (${(v * 3.6).toFixed(2)} km/h)<br>
+            ✅ <strong>Velocidad Terminal (Newton-Raphson en ${iteraciones} iteraciones):</strong> ${v.toFixed(2)} m/s (${vKmh.toFixed(2)} km/h)<br>
             ✅ <strong>Distancia recorrida en prueba de 4s (Regla de Simpson 1/3):</strong> ${distancia.toFixed(2)} metros<br>
             ✅ <strong>Aceleración instantánea en t = 2s (Diferencia Centrada):</strong> ${aceleracion_t2.toFixed(2)} m/s²
         `;
+
+        // Animar vehículo acelerando
+        if (carAnimId) cancelAnimationFrame(carAnimId);
+        let posX = 20;
+        let velAnim = 1.5;
+        function stepCar() {
+            posX += velAnim;
+            velAnim = Math.min(velAnim + 0.12, v / 6);
+            if (posX > 640) posX = 20;
+            dibujarAutoEnPista(posX, vKmh);
+            carAnimId = requestAnimationFrame(stepCar);
+        }
+        stepCar();
     }
+
+    // Inicializar todas las animaciones al cargar
+    window.onload = function() {
+        dibujarAnim1();
+        dibujarAnim2();
+        dibujarAnim3();
+        dibujarAnim4();
+        dibujarAnim5();
+        dibujarAutoEnPista(40, 0);
+    };
 </script>
 
 </body>
